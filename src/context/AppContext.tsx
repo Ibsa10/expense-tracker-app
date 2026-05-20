@@ -140,14 +140,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setExpenses((prev) => [newExpense, ...prev]);
 
     const { date, ...rest } = newExpense;
-    const { error } = await supabase.from("expenses").insert({ ...rest, created_at: date, user_id: user.id });
-    if (error) toast.error("Failed to save expense: " + error.message);
+    const { error } = await supabase
+      .from("expenses")
+      .insert({ ...rest, date, created_at: date, user_id: user.id });
+
+    if (error) {
+      setExpenses((prev) => prev.filter((expense) => expense.id !== newExpense.id));
+      toast.error("Failed to save expense: " + error.message);
+    }
   };
 
   const updateExpense: AppContextValue["updateExpense"] = async (id, e) => {
     setExpenses((prev) => prev.map((it) => (it.id === id ? { ...it, ...e } : it)));
     const { date, ...rest } = e as any;
-    const updatePayload = { ...rest, ...(date ? { created_at: date } : {}) };
+    const updatePayload = { ...rest, date, ...(date ? { created_at: date } : {}) };
     const { error } = await supabase.from("expenses").update(updatePayload).eq("id", id);
     if (error) toast.error("Failed to update expense");
   };

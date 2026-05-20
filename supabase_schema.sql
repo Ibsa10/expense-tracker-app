@@ -8,6 +8,7 @@ CREATE TABLE public.expenses (
   amount numeric NOT NULL,
   category text NOT NULL,
   date text NOT NULL,
+  notes text,
   "paymentMethod" text NOT NULL,
   created_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL
 );

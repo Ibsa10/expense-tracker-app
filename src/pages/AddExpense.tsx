@@ -51,15 +51,20 @@ export default function AddExpense() {
     if (!title.trim()) return toast.error("Add a title");
     if (Number.isNaN(num) || num <= 0) return toast.error("Enter a valid amount");
 
+    const parsedDate = new Date(date);
+    if (Number.isNaN(parsedDate.getTime())) return toast.error("Choose a valid date");
+
     const value = isIncome ? num : -num;
+    const expenseDate = parsedDate.toISOString();
+
     if (editing) {
-      updateExpense(editing.id, { title, amount: value, category, date: new Date(date).toISOString(), paymentMethod, notes });
+      updateExpense(editing.id, { title, amount: value, category, date: expenseDate, paymentMethod, notes });
       toast.success("Expense updated");
     } else {
-      addExpense({ title, amount: value, category, date: new Date(date).toISOString(), paymentMethod, notes });
+      addExpense({ title, amount: value, category, date: expenseDate, paymentMethod, notes });
       toast.success("Expense added");
     }
-    navigate(-1);
+    navigate("/expenses");
   };
 
   return (
@@ -169,7 +174,7 @@ export default function AddExpense() {
                 onClick={() => {
                   deleteExpense(editing.id);
                   toast.success("Deleted");
-                  navigate(-1);
+                  navigate("/expenses");
                 }}
               >
                 Delete
