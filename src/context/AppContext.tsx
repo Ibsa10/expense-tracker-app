@@ -94,7 +94,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ]);
 
         if (expRes.data) {
-          const mapped = expRes.data.map((ex: any) => ({ ...ex, date: ex.created_at || ex.date }));
+          const mapped = expRes.data.map((ex: any) => {
+            // Normalize date field: prefer `date`, then `created_at`, fallback to now
+            let raw = ex.date ?? ex.created_at ?? new Date().toISOString();
+            if (raw instanceof Date) raw = raw.toISOString();
+            const parsed = new Date(raw);
+            const date = Number.isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
+            return { ...ex, date };
+          });
           setExpenses(mapped as Expense[]);
           localStorage.setItem('expenses', JSON.stringify(mapped));
         }
