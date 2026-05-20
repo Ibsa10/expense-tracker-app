@@ -31,18 +31,18 @@ export default function Home() {
 
   return (
     <MobileLayout>
-      <div className="px-5 pt-2 pb-6 space-y-6">
+      <div className="px-5 pt-2 pb-6 space-y-6 max-w-5xl mx-auto w-full">
         {/* Greeting */}
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-muted-foreground">Hi, {user?.name?.split(" ")[0] ?? "there"} 👋</p>
+            <p className="text-sm text-muted-foreground font-medium">Hi, {user?.name?.split(" ")[0] ?? "there"} 👋</p>
             <p className="text-xs text-muted-foreground/70">Good to see you again</p>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => window.location.reload()} className="h-10 w-10 rounded-full bg-secondary grid place-items-center">
+            <button onClick={() => window.location.reload()} className="h-10 w-10 rounded-full bg-secondary hover:bg-secondary/80 transition grid place-items-center" aria-label="Reload">
               <RefreshCw className="h-4 w-4 text-muted-foreground" />
             </button>
-            <button onClick={() => navigate("/settings")} className="h-10 w-10 rounded-full bg-secondary grid place-items-center overflow-hidden">
+            <button onClick={() => navigate("/settings")} className="h-10 w-10 rounded-full bg-secondary hover:bg-secondary/80 transition grid place-items-center overflow-hidden">
               {user?.avatar_url ? (
                 <img src={user.avatar_url} alt="Profile" className="w-full h-full object-cover" />
               ) : (
@@ -52,76 +52,82 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Balance card */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl p-5 gradient-primary glow-primary text-primary-foreground"
-        >
-          <p className="text-xs opacity-80">Total Balance</p>
-          <div className="flex items-end justify-between mt-1">
-            <p className="text-3xl font-bold">{formatCurrency(balance, settings.currency)}</p>
-            <span className="text-xs bg-white/15 rounded-full px-2 py-1">{percentageText}</span>
-          </div>
-        </motion.div>
+        {/* Responsive Grid layout for desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Left Column: Balance, Summary, Quick Actions */}
+          <div className="md:col-span-2 space-y-6">
+            {/* Balance card */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-3xl p-6 gradient-primary glow-primary text-primary-foreground"
+            >
+              <p className="text-xs opacity-85 uppercase tracking-wider font-semibold">Total Balance</p>
+              <div className="flex items-end justify-between mt-2">
+                <p className="text-3xl md:text-4xl font-bold tracking-tight">{formatCurrency(balance, settings.currency)}</p>
+                <span className="text-xs bg-white/20 backdrop-blur-md rounded-full px-3 py-1 font-medium">{percentageText}</span>
+              </div>
+            </motion.div>
 
-        {/* Summary */}
-        <div>
-          <p className="text-sm font-semibold mb-3">This Month Summary</p>
-          <div className="grid grid-cols-2 gap-3">
-            <SummaryCard label="Income" value={formatCurrency(income, settings.currency)} kind="income" />
-            <SummaryCard label="Expense" value={formatCurrency(expense, settings.currency)} kind="expense" />
-          </div>
-        </div>
+            {/* Summary */}
+            <div>
+              <p className="text-sm font-semibold mb-3">This Month Summary</p>
+              <div className="grid grid-cols-2 gap-4">
+                <SummaryCard label="Income" value={formatCurrency(income, settings.currency)} kind="income" />
+                <SummaryCard label="Expense" value={formatCurrency(expense, settings.currency)} kind="expense" />
+              </div>
+            </div>
 
-        {/* Quick Actions */}
-        <div>
-          <p className="text-sm font-semibold mb-3">Quick Actions</p>
-          <div className="grid grid-cols-4 gap-3">
-            <QuickAction icon={Plus} label="Add Expense" onClick={() => navigate("/expense/new")} active />
-            <QuickAction icon={PiggyBank} label="Add Budget" onClick={() => navigate("/budgets")} />
-            <QuickAction icon={BarChart3} label="Analytics" onClick={() => navigate("/analytics")} />
-            <QuickAction icon={User} label="More" onClick={() => navigate("/settings")} />
+            {/* Quick Actions */}
+            <div>
+              <p className="text-sm font-semibold mb-3">Quick Actions</p>
+              <div className="grid grid-cols-4 gap-4">
+                <QuickAction icon={Plus} label="Add Expense" onClick={() => navigate("/expense/new")} active />
+                <QuickAction icon={PiggyBank} label="Add Budget" onClick={() => navigate("/budgets")} />
+                <QuickAction icon={BarChart3} label="Analytics" onClick={() => navigate("/analytics")} />
+                <QuickAction icon={User} label="More" onClick={() => navigate("/settings")} />
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Recent transactions */}
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <p className="text-sm font-semibold">Recent Transactions</p>
-            <button onClick={() => navigate("/expenses")} className="text-xs text-primary">
-              View all
-            </button>
-          </div>
-          <div className="space-y-2">
-            {recent.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">No transactions yet</p>
-            ) : (
-              recent.map((tx) => {
-                const cat = CATEGORIES[tx.category];
-                const Icon = cat.icon;
-                return (
-                  <div key={tx.id} className="flex items-center gap-3 bg-card rounded-2xl px-4 py-3">
-                    <div className={`h-10 w-10 rounded-full grid place-items-center ${cat.bg}`}>
-                      <Icon className={`h-5 w-5 ${cat.color}`} />
+          {/* Right Column: Recent transactions */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between mb-1">
+              <p className="text-sm font-semibold">Recent Transactions</p>
+              <button onClick={() => navigate("/expenses")} className="text-xs text-primary font-medium hover:underline">
+                View all
+              </button>
+            </div>
+            <div className="space-y-3">
+              {recent.length === 0 ? (
+                <p className="text-sm text-muted-foreground text-center py-12 bg-card rounded-3xl">No transactions yet</p>
+              ) : (
+                recent.map((tx) => {
+                  const cat = CATEGORIES[tx.category];
+                  const Icon = cat.icon;
+                  return (
+                    <div key={tx.id} className="flex items-center gap-3 bg-card rounded-2xl px-4 py-3 border border-border/10 hover:border-border/30 transition-all duration-200">
+                      <div className={`h-10 w-10 rounded-full grid place-items-center ${cat.bg}`}>
+                        <Icon className={`h-5 w-5 ${cat.color}`} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium truncate text-sm">{tx.title}</p>
+                        <p className="text-xs text-muted-foreground">{cat.label}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className={`text-sm font-semibold ${tx.amount > 0 ? "text-success" : "text-foreground"}`}>
+                          {tx.amount > 0 ? "+" : ""}
+                          {formatCurrency(tx.amount, settings.currency)}
+                        </p>
+                        <p className="text-[10px] text-muted-foreground mt-0.5">
+                          {new Date(tx.date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-medium truncate">{tx.title}</p>
-                      <p className="text-xs text-muted-foreground">{cat.label}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className={`text-sm font-semibold ${tx.amount > 0 ? "text-success" : "text-foreground"}`}>
-                        {tx.amount > 0 ? "+" : ""}
-                        {formatCurrency(tx.amount, settings.currency)}
-                      </p>
-                      <p className="text-[10px] text-muted-foreground">
-                        {new Date(tx.date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })
-            )}
+                  );
+                })
+              )}
+            </div>
           </div>
         </div>
       </div>

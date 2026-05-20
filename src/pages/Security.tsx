@@ -11,7 +11,9 @@ export default function Security() {
 
   const handlePasswordReset = async () => {
     if (!user?.email) return;
-    const { error } = await supabase.auth.resetPasswordForEmail(user.email);
+    const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
     if (error) {
       toast.error(error.message);
     } else {
@@ -22,7 +24,7 @@ export default function Security() {
   return (
     <MobileLayout>
       <AppHeader title="Security" showBack={true} />
-      <div className="px-5 pb-6 space-y-6 pt-4">
+      <div className="px-5 pb-6 space-y-6 pt-4 max-w-2xl mx-auto w-full">
         <div className="flex flex-col items-center gap-4 pb-4">
           <div className="h-16 w-16 rounded-full bg-secondary flex items-center justify-center text-primary">
             <Shield size={32} />

@@ -19,6 +19,7 @@ import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 import Security from "./pages/Security";
 import Help from "./pages/Help";
+import ResetPassword from "./pages/ResetPassword";
 import { AppProvider } from "./context/AppContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { supabase } from "@/lib/supabaseClient"; // ✅ ADD THIS
@@ -37,6 +38,11 @@ const App = () => {
 
         if (event === "SIGNED_OUT") {
           console.log("User logged out");
+        }
+
+        if (event === "PASSWORD_RECOVERY") {
+          console.log("Password recovery event triggered");
+          window.location.href = "/reset-password";
         }
       }
     );
@@ -58,6 +64,7 @@ const App = () => {
               <Route path="/welcome" element={<Splash />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
 
               <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
               <Route path="/expenses" element={<ProtectedRoute><Expenses /></ProtectedRoute>} />

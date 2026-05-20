@@ -12,9 +12,9 @@ interface Props {
 export function MobileLayout({ children, hideNav, hideStatus }: Props) {
   return (
     <PhoneShell>
-      <div className="flex flex-col min-h-screen">
+      <div className="flex flex-col h-[100dvh] max-h-[100dvh] overflow-hidden">
         {!hideStatus && <StatusBar />}
-        <div className="flex-1 flex flex-col pb-2">{children}</div>
+        <div className="flex-1 overflow-y-auto pb-2 scrollbar-hide flex flex-col">{children}</div>
         {!hideNav && <BottomNav />}
       </div>
     </PhoneShell>

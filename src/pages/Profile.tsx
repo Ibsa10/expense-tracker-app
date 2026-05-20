@@ -62,7 +62,7 @@ export default function Profile() {
   return (
     <MobileLayout>
       <AppHeader title="Profile" showBack={true} />
-      <div className="px-5 pb-6 space-y-6 pt-4">
+      <div className="px-5 pb-6 space-y-6 pt-4 max-w-2xl mx-auto w-full">
         <div className="flex flex-col items-center gap-4 pb-4">
           <div 
             onClick={() => fileInputRef.current?.click()}

@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { AppHeader } from "@/components/AppHeader";
-import { PhoneShell } from "@/components/PhoneShell";
-import { StatusBar } from "@/components/StatusBar";
+import { MobileLayout } from "@/components/MobileLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -64,16 +63,14 @@ export default function AddExpense() {
   };
 
   return (
-    <PhoneShell>
-      <div className="flex flex-col min-h-screen">
-        <StatusBar />
-        <AppHeader title={editing ? "Edit Expense" : "Add Expense"} />
-        <motion.form
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          onSubmit={submit}
-          className="flex-1 flex flex-col px-5 pb-6 space-y-5"
-        >
+    <MobileLayout hideNav>
+      <AppHeader title={editing ? "Edit Expense" : "Add Expense"} />
+      <motion.form
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        onSubmit={submit}
+        className="flex-1 flex flex-col px-5 pb-6 space-y-5 max-w-2xl mx-auto w-full"
+      >
           <Field label="Amount">
             <div className="flex items-center gap-2 bg-secondary/60 rounded-2xl px-5 h-16">
               <span className="text-2xl font-semibold text-muted-foreground">$</span>
@@ -179,9 +176,8 @@ export default function AddExpense() {
               </Button>
             )}
           </div>
-        </motion.form>
-      </div>
-    </PhoneShell>
+      </motion.form>
+    </MobileLayout>
   );
 }
 

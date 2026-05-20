@@ -14,7 +14,7 @@ export default function Settings() {
   return (
     <MobileLayout>
       <AppHeader title="Settings" showBack={false} />
-      <div className="px-5 pb-6 space-y-6">
+      <div className="px-5 pb-6 space-y-6 max-w-2xl mx-auto w-full">
         <Section title="General">
           <Row label="Currency">
             <Select value={settings.currency} onValueChange={(v) => updateSettings({ currency: v })}>

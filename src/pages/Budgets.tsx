@@ -61,7 +61,7 @@ export default function Budgets() {
         }
       />
 
-      <div className="px-5 pb-6 space-y-4">
+      <div className="px-5 pb-6 space-y-4 max-w-5xl mx-auto w-full">
         <div className="flex items-center justify-between bg-card rounded-2xl px-4 py-3">
           <button onClick={() => setMonthOffset((m) => m - 1)} className="h-8 w-8 grid place-items-center rounded-full hover:bg-muted">
             <ChevronLeft className="h-4 w-4" />
@@ -75,36 +75,38 @@ export default function Budgets() {
         {monthBudgets.length === 0 ? (
           <p className="text-center text-sm text-muted-foreground py-12">No budgets for this month yet</p>
         ) : (
-          monthBudgets.map((b, idx) => {
-            const cat = CATEGORIES[b.category];
-            const spent = spentByCat.get(b.category) ?? 0;
-            const pct = Math.min(Math.round((spent / b.limit) * 100), 100);
-            const overLimit = spent > b.limit;
-            return (
-              <motion.button
-                key={b.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.04 }}
-                onClick={() => navigate(`/budget/${b.id}`)}
-                className="w-full bg-card rounded-2xl p-4 text-left hover:bg-card/80 transition"
-              >
-                <div className="flex items-center justify-between">
-                  <p className="font-semibold">{cat.label}</p>
-                  <span className={`text-xs ${overLimit ? "text-destructive" : "text-muted-foreground"}`}>{pct}%</span>
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {formatCurrency(spent, settings.currency)} / {formatCurrency(b.limit, settings.currency)}
-                </p>
-                <div className="h-2 bg-muted rounded-full mt-3 overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{ width: `${pct}%`, background: overLimit ? "hsl(var(--destructive))" : cat.hex }}
-                  />
-                </div>
-              </motion.button>
-            );
-          })
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {monthBudgets.map((b, idx) => {
+              const cat = CATEGORIES[b.category];
+              const spent = spentByCat.get(b.category) ?? 0;
+              const pct = Math.min(Math.round((spent / b.limit) * 100), 100);
+              const overLimit = spent > b.limit;
+              return (
+                <motion.button
+                  key={b.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.04 }}
+                  onClick={() => navigate(`/budget/${b.id}`)}
+                  className="w-full bg-card rounded-2xl p-4 text-left hover:bg-card/80 border border-border/10 hover:border-border/30 transition-all duration-200"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold">{cat.label}</p>
+                    <span className={`text-xs ${overLimit ? "text-destructive" : "text-muted-foreground"}`}>{pct}%</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {formatCurrency(spent, settings.currency)} / {formatCurrency(b.limit, settings.currency)}
+                  </p>
+                  <div className="h-2 bg-muted rounded-full mt-3 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all"
+                      style={{ width: `${pct}%`, background: overLimit ? "hsl(var(--destructive))" : cat.hex }}
+                    />
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
         )}
 
         <Button

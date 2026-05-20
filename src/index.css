@@ -122,7 +122,7 @@ All colors MUST be HSL.
 
 @layer components {
   .phone-frame {
-    @apply mx-auto w-full max-w-[440px] min-h-screen bg-background relative overflow-hidden;
+    @apply mx-auto w-full max-w-[440px] md:max-w-4xl lg:max-w-6xl min-h-screen bg-background relative overflow-hidden transition-all duration-300;
   }
   .gradient-primary {
     background: var(--gradient-primary);

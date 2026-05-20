@@ -2,10 +2,8 @@ import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
-import { PhoneShell } from "@/components/PhoneShell";
-import { StatusBar } from "@/components/StatusBar";
+import { MobileLayout } from "@/components/MobileLayout";
 import { AppHeader } from "@/components/AppHeader";
-import { BottomNav } from "@/components/BottomNav";
 import { useApp, formatCurrency } from "@/context/AppContext";
 import { CATEGORIES } from "@/lib/categories";
 import { Button } from "@/components/ui/button";
@@ -39,13 +37,10 @@ export default function BudgetDetails() {
 
   if (!budget) {
     return (
-      <PhoneShell>
-        <div className="flex flex-col min-h-screen">
-          <StatusBar />
-          <AppHeader title="Budget" />
-          <div className="flex-1 grid place-items-center text-muted-foreground">Not found</div>
-        </div>
-      </PhoneShell>
+      <MobileLayout>
+        <AppHeader title="Budget" />
+        <div className="flex-1 grid place-items-center text-muted-foreground">Not found</div>
+      </MobileLayout>
     );
   }
 
@@ -59,11 +54,9 @@ export default function BudgetDetails() {
   const nearLimit = pct >= 80;
 
   return (
-    <PhoneShell>
-      <div className="flex flex-col min-h-screen">
-        <StatusBar />
-        <AppHeader title="Budget Details" />
-        <div className="px-5 pb-6 space-y-5">
+    <MobileLayout>
+      <AppHeader title="Budget Details" />
+      <div className="px-5 pb-6 space-y-5 max-w-2xl mx-auto w-full">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -158,8 +151,6 @@ export default function BudgetDetails() {
           </DialogContent>
         </Dialog>
 
-        <BottomNav />
-      </div>
-    </PhoneShell>
+    </MobileLayout>
   );
 }

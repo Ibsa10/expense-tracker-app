@@ -31,7 +31,7 @@ export function BottomNav() {
             </div>
           </>
         )}
-        <div className="grid grid-cols-5 items-center relative z-50">
+        <div className="grid grid-cols-5 items-center relative z-50 max-w-lg mx-auto w-full">
           {items.slice(0, 2).map((it) => (
             <NavBtn key={it.path} {...it} active={pathname === it.path} onClick={() => { setShowOptions(false); navigate(it.path); }} />
           ))}
