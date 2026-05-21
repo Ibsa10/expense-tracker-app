@@ -4,10 +4,80 @@ import { ChevronDown, MessageCircle, Send, X } from "lucide-react";
 import { useState } from "react";
 
 const faqs = [
-  { q: "How do I add a new expense?", a: "Go to the Home tab and tap the big + button at the bottom center of the screen." },
-  { q: "Can I change my currency?", a: "Yes, go to Settings > General > Currency and select your preferred currency." },
-  { q: "How are budgets calculated?", a: "Budgets are calculated per category on a monthly basis. You can set them up in the Budgets tab." },
-  { q: "Can I delete an expense after adding it?", a: "Yes, open the expense details and tap the delete icon to remove it from your records." }
+  { 
+    q: "How do I add a new expense?", 
+    a: "Go to the Home tab and tap the big + button at the bottom center of the screen." 
+  },
+
+  { 
+    q: "Can I change my currency?", 
+    a: "Yes, go to Settings > General > Currency and select your preferred currency." 
+  },
+
+  { 
+    q: "How are budgets calculated?", 
+    a: "Budgets are calculated per category on a monthly basis. You can set them up in the Budgets tab." 
+  },
+
+  { 
+    q: "Can I delete an expense after adding it?", 
+    a: "Yes, open the expense details and tap the delete icon to remove it from your records." 
+  },
+
+  { 
+    q: "Can I edit an expense after saving it?", 
+    a: "Yes, tap on any expense entry from your history and select the edit option." 
+  },
+
+  { 
+    q: "How do I create a budget?", 
+    a: "Navigate to the Budgets tab, tap Create Budget, choose a category, and set your monthly limit." 
+  },
+
+  { 
+    q: "Is my financial data secure?", 
+    a: "Yes, all your data is encrypted and securely stored to protect your privacy." 
+  },
+
+  { 
+    q: "Can I use the app offline?", 
+    a: "Yes, you can add and manage expenses offline. Your data will sync automatically once you're connected to the internet." 
+  },
+
+  { 
+    q: "How do I reset my password?", 
+    a: "Go to the Login screen and tap Forgot Password to receive reset instructions via email." 
+  },
+
+  { 
+    q: "Can I track multiple accounts?", 
+    a: "Yes, you can add multiple bank accounts, wallets, or cards from the Accounts section." 
+  },
+
+  { 
+    q: "Why are my reports not updating?", 
+    a: "Try refreshing the dashboard or restarting the app. If the issue continues, contact support." 
+  },
+
+  { 
+    q: "How do I export my expense data?", 
+    a: "Open Settings > Export Data and choose your preferred format such as CSV or PDF." 
+  },
+
+  { 
+    q: "Can I set spending reminders?", 
+    a: "Yes, you can enable reminders and notifications in Settings > Notifications." 
+  },
+
+  { 
+    q: "Does the app support dark mode?", 
+    a: "Yes, dark mode can be enabled from Settings > Appearance." 
+  },
+
+  { 
+    q: "How do I contact customer support?", 
+    a: "You can use the live chat feature on this page or send us an email through the Contact Support section." 
+  }
 ];
 
 export default function Help() {
